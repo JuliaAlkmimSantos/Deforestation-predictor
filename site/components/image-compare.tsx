@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Figure } from './figure'
+import { SplitControl } from './split-control'
 
 type Props = {
   before: string
@@ -26,15 +27,7 @@ export function ImageCompare({ before, after, beforeLabel, afterLabel, alt, rati
         </div>
         <span className="cellmap-badge left">{beforeLabel}</span>
         <span className="cellmap-badge right">{afterLabel}</span>
-        <input
-          className="cellmap-split"
-          type="range"
-          min={0}
-          max={100}
-          value={split}
-          aria-label={ariaLabel}
-          onChange={(event) => setSplit(Number(event.target.value))}
-        />
+        <SplitControl value={split} onChange={setSplit} label={ariaLabel} />
         <span className="compare-handle" aria-hidden="true" style={{ left: `${split}%` }}><span /></span>
       </div>
       {caption && <p className="compare-caption">{caption}</p>}

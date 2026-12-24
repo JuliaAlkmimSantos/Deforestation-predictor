@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { SplitControl } from './split-control'
 
 export type CellRow = [col: number, row: number, prob: number, pred: number, label: number, prev: number]
 export type CellData = {
@@ -203,15 +204,7 @@ export function CellMap({
             </svg>
             <span className="cellmap-badge left">{labels.observed} {data.year}</span>
             <span className="cellmap-badge right">{labels.predicted} · {model === 'cnn' ? 'CNN' : 'CNN-LSTM'}</span>
-            <input
-              className="cellmap-split"
-              type="range"
-              min={0}
-              max={100}
-              value={split}
-              aria-label={labels.compare}
-              onChange={(event) => setSplit(Number(event.target.value))}
-            />
+            <SplitControl value={split} onChange={setSplit} label={labels.compare} />
             <span className="compare-handle" aria-hidden="true" style={{ left: `${split}%` }}><span /></span>
           </>
         )}
