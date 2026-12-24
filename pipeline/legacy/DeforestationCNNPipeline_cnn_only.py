@@ -1,3 +1,19 @@
+import geopandas as gpd
+import matplotlib.pyplot as plt
+import numpy as np
+import rasterio
+import seaborn as sns
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from rasterio.mask import mask
+from shapely.geometry import mapping
+from sklearn.metrics import auc, average_precision_score, confusion_matrix, precision_recall_curve, roc_curve
+from torch.utils.data import DataLoader, Dataset
+from torchvision import models
+from tqdm import tqdm
+
+
 class DeforestationCNNPipeline:
 
     def __init__(
@@ -577,5 +593,3 @@ class DeforestationPredictor:
         print("Saved Shapefile:", shp_path)
 
 import os
-
-

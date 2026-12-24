@@ -1,6 +1,8 @@
 # Amazon Deforestation Prediction Pipeline
 
-A machine learning pipeline for predicting spatially explicit deforestation risk in the Brazilian Amazon, using 22 years of distance-based predictor variables derived from satellite imagery. Developed as a capstone project at [Your University].
+A machine learning pipeline for predicting spatially explicit deforestation risk in the Brazilian Amazon, using 22 years of distance-based predictor variables derived from satellite imagery. Developed as a capstone thesis.
+
+**Website:** a visual, bilingual (EN/PT) walkthrough of the project lives in [`site/`](site/). See [Website](#website) below.
 
 ---
 
@@ -15,34 +17,37 @@ The pipeline encodes four human activity variables — distance to past deforest
 ## Repository Structure
 
 ```
-├── pipeline/
-│   ├── AmazonDeforestationPipeline.py     # Google Earth Engine data processing
-|   |-class CNN_LSTM(nn.Module).py         # Building LSTM model
-│   ├── DeforestationCNNPipeline.py        # Unified training pipeline (CNN + CNN-LSTM)
-│   ├── DeforestationPredictorLSTM.py      # Inference pipeline
-│   ├── VariableDiagnosticAnalysis.py      # Predictor variable profiling
-│   └── FireDiagnosticAnalysis.py          # Fire scar diagnostic analysis
+├── pipeline/                                  # Pipeline classes, importable from the repo root
+│   ├── AmazonDeforestationPipeline.py         # Google Earth Engine grid, labels and distance rasters
+│   ├── DeforestationCNNPipeline.py            # Unified training pipeline (CNN + CNN-LSTM) and ROC/PR/confusion plots
+│   ├── DeforestationPredictorLSTM.py          # Forward prediction (inference) for both model types
+│   ├── DeforestationVisualization.py          # Six-outcome prediction maps (geemap)
+│   ├── VariableDiagnosticAnalysis.py          # Distance and rate-of-change profiles by outcome
+│   ├── FireDiagnosticAnalysis.py              # Fire scar diagnostic analysis
+│   └── legacy/
+│       └── DeforestationCNNPipeline_cnn_only.py   # Earlier CNN-only pipeline, kept for reference
 │
 ├── models/
-│   ├── CNN_LSTM.py                        # CNN-LSTM model class (top-level for torch.load)
-│   └── resnet_modified.py                 # Modified ResNet-18 for multiband input
+│   └── CNN_LSTM.py                            # CNN-LSTM model class (top-level for torch.load)
 │
-├── notebooks/
-│   ├── Capstone_image_dataset.ipynb       # Multiband GeoTIFF data processing
-│   ├── Capstone_CNN_modeling.ipynb        # CNN training and evaluation
-│   ├── Capstone_image_tests.ipynb         # Window tests and experiments
-│   └── Capstone_demo_modeling.ipynb       # Initial autoencoder + XGBoost demo
+├── notebooks/                                 # Colab notebooks, in the order the project evolved
+│   ├── Capstone_demo_dataset.ipynb            # First tabular distance dataset from Earth Engine
+│   ├── Capstone_demo_modeling.ipynb           # Initial autoencoder + XGBoost demo (abandoned)
+│   ├── Capstone_image_dataset.ipynb           # Multiband GeoTIFF data processing
+│   ├── Class_image_dataset.ipynb              # AmazonDeforestationPipeline in use: exports for 2023 and window tests
+│   ├── Capstone_CNN_modeling.ipynb            # CNN training and evaluation
+│   ├── Class_CNNmodel.ipynb                   # CNN pipeline class, trained and evaluated
+│   ├── Class_CNN_LSTM.ipynb                   # CNN-LSTM pipeline class, trained and evaluated
+│   ├── Capstone_image_tests.ipynb             # Prediction tests: 2023 and earlier-year windows (2006, 2011, 2016)
+│   └── Capstone_window_test.ipynb             # 5, 10, 15 and 20-year training-window tests
 │
-├── data/
-│   ├── aoi1_labels_2022.shp               # Training labels for AOI1
-│   ├── aoi1_labels_2023.shp               # Evaluation labels for AOI1
-│   ├── aoi2_labels_2022.shp               # Training labels for AOI2
-│   └── aoi2_labels_2023.shp               # Evaluation labels for AOI2
-│
+├── site/                                      # Project website (Next.js), deployed on Vercel
+├── scripts/                                   # Website data: Earth Engine image export, per-cell map data
+├── requirements.txt
 └── README.md
 ```
 
-> **Note:** Multiband GeoTIFF rasters are not included in this repository due to file size. Instructions for generating them via Google Earth Engine are provided below.
+> **Note:** Multiband GeoTIFF rasters and label shapefiles are not included due to file size. They are generated with `AmazonDeforestationPipeline` (see Usage) and exported to Google Drive. Per-cell 2023 predictions and labels for both AOIs and both models are available in `site/public/data/cells_*.json`.
 
 ---
 
@@ -145,26 +150,29 @@ Supports four input modes via `model_type` parameter:
 
 ## Usage
 
-### 1. Generate Multiband GeoTIFF (Google Earth Engine)
+Run from the repository root so that `pipeline` and `models` are importable. The classes were developed in Google Colab with Google Drive paths; replace the paths below with your own.
+
+### 1. Generate the grid, labels and multiband raster (Google Earth Engine)
 
 ```python
 from pipeline.AmazonDeforestationPipeline import AmazonDeforestationPipeline
 
-pipeline = AmazonDeforestationPipeline(
-    coords=AOI1_COORDS,
-    aoi_name="AOI1"
-)
-pipeline.build_multiband_image(years=list(range(2000, 2022)))
-pipeline.compute_labels(year=2022)
-pipeline.compute_labels(year=2023)
+gee = AmazonDeforestationPipeline(project_id="your-gee-project", aoi_coords=AOI1_COORDS, cell_size=3000)
+gee.create_grid()
+
+labels_2022 = gee.compute_labels(year=2022)
+gee.export_labels(labels_2022, description="aoi1_labels_2022")      # exported to Google Drive
+
+image = gee.build_multiband_image(years=list(range(2000, 2022)))
+gee.export_multiband(image, description="aoi1_multiband")
 ```
 
-### 2. Train a Model
+### 2. Train a model
 
 ```python
 from pipeline.DeforestationCNNPipeline import DeforestationCNNPipeline
 
-pipeline = DeforestationCNNPipeline(
+trainer = DeforestationCNNPipeline(
     raster_path="aoi1_multiband.tif",
     shapefile_path="aoi1_labels_2022.shp",
     label_col="deforested",
@@ -172,54 +180,57 @@ pipeline = DeforestationCNNPipeline(
     num_years=22,
     num_variables=2,             # 2 for AOI1, 3 for AOI2
     has_static_band=True,
-    epochs=10
+    epochs=10,
 )
 
-pipeline.spatial_split()
-pipeline.build_model()
-pipeline.train(checkpoint_dir="/path/to/checkpoints")
-pipeline.evaluate()
+trainer.spatial_split()          # 20 km blocks, 80/20
+trainer.build_model()
+trainer.train(checkpoint_dir="checkpoints/")
+trainer.evaluate()
+trainer.save_model("aoi1_cnn_lstm.pth")
 ```
 
-### 3. Run Forward Prediction
+### 3. Run forward prediction
 
 ```python
 from pipeline.DeforestationPredictorLSTM import DeforestationPredictorLSTM
 
 predictor = DeforestationPredictorLSTM(
-    raster_path="aoi1_multiband_2001_2022.tif",   # shifted 1-year window
+    raster_path="aoi1_multiband_2001_2022.tif",   # window shifted one year forward
     shapefile_path="aoi1_labels_2023.shp",
-    model_path="trained_model.pth",
+    model_path="aoi1_cnn_lstm.pth",
     model_type="cnn_lstm",
-    threshold=0.986                                # Youden's J threshold from test set
+    num_variables=2,
+    threshold=0.986,                               # Youden's J threshold from the test ROC curve
 )
 
 predictor.run_inference()
+predictor.save_results(output_dir="outputs/", prefix="aoi1_predicted_2023")
 ```
 
-### 4. Run Diagnostic Analyses
+### 4. Run diagnostic analyses
 
 ```python
 from pipeline.VariableDiagnosticAnalysis import VariableDiagnosticAnalysis
 from pipeline.FireDiagnosticAnalysis import FireDiagnosticAnalysis
 
-# Variable distance and rate-of-change profiles
+# Distance and rate-of-change profiles by outcome category
 diag = VariableDiagnosticAnalysis(
-    raster_path="aoi1_multiband.tif",
-    predictions_path="aoi1_predictions_2023.shp",
-    truth_path="aoi1_labels_2023.shp"
+    predictions_path="outputs/aoi1_predicted_2023.geojson",
+    raster_path="aoi1_multiband_2001_2022.tif",
+    num_variables=2,
 )
-diag.plot_temporal_profiles()
-diag.compute_rate_of_change()
+diag.run_full_analysis()
 
-# Fire scar analysis
+# Fire scar analysis (MapBiomas Fire Collection 4 burned-pixel counts per cell)
 fire = FireDiagnosticAnalysis(
-    predictions_path="aoi1_predictions_2023.shp",
-    truth_path="aoi1_labels_2023.shp",
-    fire_path="aoi1_fire_scars.shp"
+    predictions_path="outputs/aoi1_predicted_2023.geojson",
+    fire_counts_path="aoi1_fire_counts.csv",
 )
-fire.plot_fire_by_category()
+fire.run_full_analysis(lookback=3)
 ```
+
+`DeforestationVisualization` draws the six-outcome maps from Earth Engine assets of the predictions and the 2022 and 2023 labels.
 
 ---
 
@@ -238,31 +249,28 @@ The CNN learned cumulative proximity — cells distant from deforestation in 200
 
 ## Requirements
 
-```
-Python >= 3.8
-torch >= 1.12
-torchvision
-rasterio
-geopandas
-earthengine-api
-scikit-learn
-numpy
-pandas
-matplotlib
-tqdm
-```
-
-Install dependencies:
+Python 3.8 or newer. Install the dependencies and authenticate Google Earth Engine:
 
 ```bash
 pip install -r requirements.txt
-```
-
-Authenticate Google Earth Engine:
-
-```bash
 earthengine authenticate
 ```
+
+---
+
+## Website
+
+[`site/`](site/) is a bilingual (English and Portuguese) scrollytelling website that walks through the project: the problem, the idea, the data, what each model learned, and the results on interactive cell maps. A second page documents the system and the training details.
+
+It is a Next.js app deployed on Vercel with **Root Directory** set to `site`. To run it locally:
+
+```bash
+cd site
+pnpm install
+pnpm dev
+```
+
+Images were exported from Earth Engine with `scripts/export_site_images.py`, and the cell maps are built from the prediction GeoJSONs with `scripts/build_site_data.py`.
 
 ---
 

@@ -1,3 +1,7 @@
+import ee
+import geemap
+
+
 class DeforestationVisualization:
     """
     Class for visualizing deforestation predictions.
