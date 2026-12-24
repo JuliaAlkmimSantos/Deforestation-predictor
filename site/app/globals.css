@@ -216,6 +216,14 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .scrubber-years { grid-column: 2; display: flex; justify-content: space-between; margin-top: -10px; font-size: 11px; color: var(--sand); }
 .scrubber-play { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--terracotta); color: var(--pine); }
 .scrubber-play:hover { background: var(--rust); }
+/* Desktop: map sized to the screen height, controls beside it, so the whole map and its controls fit in one view. */
+@media (min-width: 900px) {
+  .scrubber { max-width: none; grid-template-columns: auto 260px; justify-content: start; grid-template-rows: 1fr auto auto; column-gap: 32px; row-gap: 18px; }
+  .scrubber-stage { grid-column: 1; grid-row: 1 / 4; justify-self: start; width: min(calc(100vw - 2 * var(--gutter) - 300px), calc((100svh - var(--nav-h) - 48px) * 1024 / 913)); }
+  .scrubber-controls { grid-column: 2; grid-row: 2; grid-template-columns: auto 1fr; }
+  .scrubber-controls .segmented { grid-column: 1 / -1; justify-self: start; }
+  .scrubber .legend-row { grid-column: 2; grid-row: 3; flex-direction: column; margin-top: 0; }
+}
 
 /* ------------------------------------------------------------------ cell map */
 .cellmap { display: flex; flex-direction: column; gap: 12px; max-width: 1100px; }
