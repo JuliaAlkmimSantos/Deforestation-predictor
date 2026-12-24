@@ -207,7 +207,7 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .scrubber-stage { position: relative; aspect-ratio: 1024 / 913; overflow: hidden; border-radius: 6px; background: var(--pine); }
 .scrubber-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
 .scrubber-stage img.is-current { opacity: 1; }
-.field-note { position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 2px; max-width: 320px; padding: 14px 16px; background: rgba(10, 42, 32, .88); border-left: 3px solid var(--terracotta); color: var(--clay); backdrop-filter: blur(6px); }
+.field-note { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: rgba(10, 42, 32, .88); border-left: 3px solid var(--terracotta); color: var(--clay); backdrop-filter: blur(6px); }
 .field-note-year { font-size: clamp(40px, 5vw, 64px); line-height: 1; font-weight: 600; color: var(--terracotta); margin-bottom: 6px; }
 .field-note-line { font-size: 11px; letter-spacing: .04em; color: var(--sand); }
 .field-note-note { margin-top: 8px; font-size: 13px; line-height: 1.4; }
@@ -218,11 +218,12 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .scrubber-play:hover { background: var(--rust); }
 /* Desktop: map sized to the screen height, controls beside it, so the whole map and its controls fit in one view. */
 @media (min-width: 900px) {
-  .scrubber { max-width: none; grid-template-columns: auto 260px; justify-content: start; grid-template-rows: 1fr auto auto; column-gap: 32px; row-gap: 18px; }
-  .scrubber-stage { grid-column: 1; grid-row: 1 / 4; justify-self: start; width: min(calc(100vw - 2 * var(--gutter) - 300px), calc((100svh - var(--nav-h) - 48px) * 1024 / 913)); }
-  .scrubber-controls { grid-column: 2; grid-row: 2; grid-template-columns: auto 1fr; }
+  .scrubber { max-width: none; grid-template-columns: auto 260px; justify-content: start; grid-template-rows: 1fr auto auto auto; column-gap: 32px; row-gap: 18px; }
+  .scrubber-stage { grid-column: 1; grid-row: 1 / 5; justify-self: start; width: min(calc(100vw - 2 * var(--gutter) - 300px), calc((100svh - var(--nav-h) - 48px) * 1024 / 913)); }
+  .scrubber .field-note { grid-column: 2; grid-row: 2; }
+  .scrubber-controls { grid-column: 2; grid-row: 3; grid-template-columns: auto 1fr; }
   .scrubber-controls .segmented { grid-column: 1 / -1; justify-self: start; }
-  .scrubber .legend-row { grid-column: 2; grid-row: 3; flex-direction: column; margin-top: 0; }
+  .scrubber .legend-row { grid-column: 2; grid-row: 4; flex-direction: column; margin-top: 0; }
 }
 
 /* ------------------------------------------------------------------ cell map */

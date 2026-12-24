@@ -78,13 +78,13 @@ export function YearScrubber({ labels, defaultAoi = 1, autoplay = false, lockAoi
             draggable={false}
           />
         ))}
-        <div className="field-note">
-          <span className="field-note-year mono">{year}</span>
-          <span className="field-note-line mono">AOI{aoi} · {meta.town}</span>
-          <span className="field-note-line mono">{meta.lat} · {meta.lon}</span>
-          <span className="field-note-line">{labels.source} · {labels.resolution}</span>
-          {note && <span className="field-note-note">{note}</span>}
-        </div>
+      </div>
+      <div className="field-note">
+        <span className="field-note-year mono">{year}</span>
+        <span className="field-note-line mono">AOI{aoi} · {meta.town}</span>
+        <span className="field-note-line mono">{meta.lat} · {meta.lon}</span>
+        <span className="field-note-line">{labels.source} · {labels.resolution}</span>
+        {note && <span className="field-note-note">{note}</span>}
       </div>
       <div className="scrubber-controls">
         <button
