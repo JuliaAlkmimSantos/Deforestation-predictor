@@ -1,0 +1,18 @@
+[problem]
+  problem-1-canopy.png: intact forest, north of the Transamazonica, AOI1
+  skip   site\public\story\problem-1-canopy.png
+  problem-2-pasture.png: pasture lots cut into forest east of the Xingu, AOI1
+  skip   site\public\story\problem-2-pasture.png
+  problem-3-roads.png: fishbone side roads off the Transamazonica, AOI1
+  skip   site\public\story\problem-3-roads.png
+  problem-4-mining.png: Carajas iron mine (Serra Norte), AOI2
+  skip   site\public\story\problem-4-mining.png
+  problem-5-fire.png: 2023 burn scars at the pasture frontier, AOI2 (location found automatically)
+  burn hotspot AOI2: lon -51.043 lat -5.873 (412 burned px at 300 m)
+  wrote  site\public\story\problem-5-fire.png  (2501 KB)
+[data]
+  skip   site\public\story\data-1-classification.png
+  skip   site\public\story\data-2-binary-mask.png
+  wrote  site\public\story\data-grip-roads.png  (196 KB)
+[overview]
+  wrote  site\public\story\data-aoi-overview.png  (277 KB)
