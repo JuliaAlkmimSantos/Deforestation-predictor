@@ -3,7 +3,7 @@ import type { ScrubberLabels } from '@/components/year-scrubber'
 
 export type Locale = 'en' | 'pt'
 
-export type GraphNodeContent = { id: string; label: string; explanation: string }
+export type GraphNodeContent = { id: string; label: string; facts: { h: string; text: string }[] }
 export type GraphEdgeContent = { from: string; to: string; label: string }
 
 export type StepContent = { kicker?: string; title: string; text: string; caption?: string }

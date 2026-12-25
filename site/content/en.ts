@@ -3,10 +3,10 @@ import type { Dict } from './types'
 export const en: Dict = {
   meta: {
     title: 'Where will the Amazon be cleared next? · Deforestation Predictor',
-    description: 'A visual walkthrough of a capstone thesis that trains CNN and CNN-LSTM models on 22 years of public satellite data to anticipate deforestation in Pará, Brazil.',
+    description: 'A visual walkthrough of an undergraduate thesis that trains machine learning models on 22 years of public satellite data to anticipate deforestation in Pará, Brazil.',
   },
   nav: { home: 'Home', project: 'The project', system: 'The system', thesis: 'Thesis PDF', github: 'GitHub', switchTo: 'PT', chapters: ['Problem', 'Idea', 'Data', 'Methods', 'Results'] },
-  footer: { by: 'A capstone thesis by', code: 'Code on GitHub', thesis: 'Read the thesis', linkedin: 'LinkedIn', data: 'Data: MapBiomas · INPE · GRIP4 · Copernicus Sentinel-2 · Google Earth Engine' },
+  footer: { by: 'An undergrad thesis by', code: 'Code on GitHub', thesis: 'Read the thesis', linkedin: 'LinkedIn', data: 'Data: MapBiomas · INPE · GRIP4 · Copernicus Sentinel-2 · Google Earth Engine' },
 
   ui: {
     scrubber: {
@@ -24,12 +24,30 @@ export const en: Dict = {
     graph: {
       hint: 'Hover a cause to trace its links. Select any node for context.', close: 'Close', eyebrow: 'Cause and consequence',
       nodes: [
-        { id: 'pasture', label: 'Pasture', explanation: 'Pasture is the dominant cause of deforestation in the Brazilian Amazon. It occupies and degrades land, and it advances into the adjacent forest (Barona et al., 2010).' },
-        { id: 'roads', label: 'Roads', explanation: 'Roads make every other activity feasible. Unofficial roads outnumber official ones and usually appear before the clearing does.' },
-        { id: 'mining', label: 'Mining', explanation: 'Mining follows mineral deposits, so it produces scattered clearing rather than a continuous wave.' },
-        { id: 'fire', label: 'Fire', explanation: 'Fire finishes the clearing for pasture, but it also escapes into standing forest and degrades it before it is ever classified as deforested.' },
-        { id: 'clearing', label: 'Forest clearing', explanation: 'In this thesis a 3 × 3 km cell counts as newly cleared when at least one pixel inside it is classified as deforested that year.' },
-        { id: 'territories', label: 'Indigenous territories', explanation: 'The two study areas lie about 7 km and 3 km from the nearest Indigenous territory. Clearing that reaches them brings pressure and conflict.' },
+        { id: 'pasture', label: 'Pasture', facts: [
+          { h: 'In the model', text: 'Yearly distance to pasture, 2000–2021, from MapBiomas, in both study areas.' },
+          { h: 'What the thesis found', text: 'In AOI1, the cells the CNN caught had pasture closing in over 22 years, from about 1.4 km to 0.5 km away. In AOI2, the missed cells show pasture speeding up irregularly in the last five years, a pattern neither model picked up.' },
+        ] },
+        { id: 'roads', label: 'Roads', facts: [
+          { h: 'In the model', text: 'The only input that never changes: a single 2011 map of the road network (GRIP).' },
+          { h: 'What is missing', text: 'The thesis names this its biggest limitation. Unofficial roads outnumber official ones and usually appear before the clearing, but no free dataset tracks them year by year. A yearly road layer is the most promising, and hardest, improvement.' },
+        ] },
+        { id: 'mining', label: 'Mining', facts: [
+          { h: 'In the model', text: 'Only in AOI2, which is why its input has 67 bands against 45 in AOI1.' },
+          { h: 'What the thesis found', text: 'Mining spreads where the minerals are, not along a frontier. That is part of why clearing in AOI2 is scattered and so much harder to anticipate.' },
+        ] },
+        { id: 'fire', label: 'Fire', facts: [
+          { h: 'In the model', text: 'Not used. Fire scars from MapBiomas Fire were only analysed after training.' },
+          { h: 'What the thesis found', text: 'In AOI1, 17.6% of the cleared cells the CNN missed had burned in 2020–2022, against 3.5% of cells that stayed forest: five times as often. In AOI2, it was 20.0% against 6.3%. Fire is a signal the models could not see, and adding it is the most direct next step.' },
+        ] },
+        { id: 'clearing', label: 'Forest clearing', facts: [
+          { h: 'In the model', text: 'Distance to past clearing is itself an input. A 3 × 3 km cell counts as cleared when any pixel inside it is. Labels from 2022 trained the models; 2023 tested them.' },
+          { h: 'What the thesis found', text: 'The CNN flagged cells that clearing had approached steadily for 22 years. The CNN-LSTM flagged cells already close, where the approach sped up recently. The two signals picked out different cells.' },
+        ] },
+        { id: 'territories', label: 'Indigenous territories', facts: [
+          { h: 'In the model', text: 'Not an input. They are the reason the predictions matter: AOI1 lies about 7 km and AOI2 about 3 km from the nearest territory.' },
+          { h: 'Why it matters', text: 'At the frontier, armed conflict from illegal activity makes fieldwork dangerous (Mataveli et al., 2023). Scaled up, a model that shows where clearing is heading could help decide where enforcement acts first.' },
+        ] },
       ],
       edges: [
         { from: 'pasture', to: 'clearing', label: 'standing and triggering cause' },
@@ -62,24 +80,24 @@ export const en: Dict = {
     lede: 'A machine-learning model reads 22 years of public satellite data to anticipate deforestation in Pará, Brazil. This site walks through what it learned, and what it still misses.',
     explore: 'Explore the research',
     doorsEyebrow: 'Two ways in',
-    doorsTitle: 'Start with the forest, or start with the pipeline.',
+    doorsTitle: 'Start with the idea, or start with the pipeline.',
     doorProject: { title: 'Get to know the project', text: 'The pressure on the forest, the data behind the model, and what its predictions really tell us.', caption: 'The story' },
     doorSystem: { title: 'Get to know the system', text: 'Follow the path from public satellite collections to a one-year-ahead forecast.', caption: 'The pipeline' },
-    band: { stat1: '0.95 accuracy.', stat2: '13% of new clearing caught.', text: 'This site explains that gap.', link: 'Jump to the results' },
-    question: { eyebrow: 'The central question', text: 'High accuracy can still miss the places where the forest is about to fall.', link: 'See what the models learned' },
+    band: { stat1: '0.95 accuracy.', stat2: '64% of new clearing caught.', text: 'This site explains that gap.', link: 'Jump to the results' },
+    question: { eyebrow: 'The central challenge', text: 'High accuracy can still miss the places where the forest is about to fall.', link: 'See what the models learned' },
   },
 
   project: {
-    intro: { eyebrow: 'A forest under pressure · Pará, Brazil', title: 'Every clearing begins', titleEm: 'somewhere.', lede: 'Follow the evidence from a living forest to a model learning where the frontier may move next.', enter: 'Enter the story' },
+    intro: { eyebrow: 'A forest under pressure · Pará, Brazil', title: 'Every clearing begins', titleEm: 'somewhere.', lede: 'Follow the connection between a living forest and a model that knows where it will be cleared next.', enter: 'Enter the story' },
 
     problem: {
       kicker: 'Chapter one · The problem',
       title: 'A forest under pressure',
-      intro: 'It is not enough to monitor where forest has already been lost. We need to know how that loss is expanding, and where it will happen next.',
+      intro: 'It is not enough to monitor where forest has already been lost. We need to understand the patterns behind how clearing expands, and where it will happen next.',
       steps: [
         { kicker: 'A living system', title: 'The Amazon is near a tipping point', text: 'The forest regulates climate, holds biodiversity and sustains ecosystem services. It is approaching a critical threshold (Lovejoy & Nobre, 2019). Indigenous communities call it home, and advancing human activity threatens their territories and ways of life.', caption: 'Intact canopy north of the Transamazônica, AOI1 · Sentinel-2, 2023' },
         { kicker: 'Driver 1', title: 'Pasture arrives', text: 'Pasture is the dominant cause of clearing in the Brazilian Amazon (Barona et al., 2010). It occupies land, degrades it, and pushes into the adjacent forest. Ranchers finish the job with fire and move on to the next lot.', caption: 'Pasture lots cut into forest east of the Xingu, AOI1 · Sentinel-2, 2023' },
-        { kicker: 'Driver 2', title: 'Roads open the way', text: 'Access makes every other activity feasible. Unofficial roads outnumber official ones and usually appear before the clearing. The fishbone pattern below is the signature of side roads cut off a highway.', caption: 'Fishbone side roads off the Transamazônica, AOI1 · Sentinel-2, 2023' },
+        { kicker: 'Driver 2', title: 'Roads open the way', text: 'Access makes every other activity feasible. Unofficial roads outnumber official ones and usually appear before the clearing. They are the variable with the highest predictive power and the hardest to capture, because free data does not include informal roads. The fishbone pattern below is the signature of side roads cut off a highway.', caption: 'Fishbone side roads off the Transamazônica, AOI1 · Sentinel-2, 2023' },
         { kicker: 'Driver 3', title: 'Mining scars the landscape', text: 'Mining follows mineral deposits, so it produces scattered clearing rather than a continuous wave. In the second study area, the Carajás iron mine sits inside a protected forest surrounded by pasture.', caption: 'The Carajás mine, AOI2 · Sentinel-2, 2023' },
         { kicker: 'Driver 4', title: 'Fire finishes the job', text: 'Fire finalises clearing for pasture. It also escapes into standing forest and degrades it before it is classified as deforested. The models in this thesis never saw fire as an input. Keep that in mind for the results.', caption: '2023 burn scars at the pasture frontier, AOI2 · Sentinel-2 with MapBiomas Fire, 2023' },
       ],
@@ -90,11 +108,11 @@ export const en: Dict = {
 
     idea: {
       kicker: 'Chapter two · The idea',
-      title: 'From history to anticipation',
+      title: 'Public resources into a tool',
       intro: 'A model can learn the shape of human activity across time, and use it to point toward the next frontier.',
       strip: ['Public data Brazil already produces, every year.', 'Turned into images of how close human activity is.', 'Read by a model that predicts next year’s clearing, cell by cell.'],
-      stripNote: 'Cheap to run with Google Earth Engine and Colab, and reproducible for any polygon by changing two lines.',
-      goal: { eyebrow: 'The end goal', title: 'Give conservation teams a head start.', text: 'Connect satellite-visible human activity, such as pasture, roads, mining, fire and, in future, crops like coffee or soy, to the forest areas that may be endangered next. Enforcement could be prioritised before clearing begins, regional drivers assessed, and the Indigenous territories at greatest risk identified.', caption: 'Roads, pasture and forest converging, AOI1.' },
+      stripNote: 'Easy to use with Google Earth Engine and Colab, and reproducible for any polygon by changing two lines.',
+      goal: { eyebrow: 'The end goal', title: 'Understand how deforestation moves.', text: 'Connect satellite-visible human activity, such as pasture, roads, mining, fire and, in future, crops like coffee or soy, to the forest areas that may be endangered next, and understand the patterns behind them. Enforcement could be prioritised before clearing begins, regional drivers assessed, and the Indigenous territories at greatest risk identified.', caption: 'Roads, pasture and forest converging, AOI1.' },
       stands: {
         eyebrow: 'Where the model stands', title: 'It finds the direction. It cannot yet name the cell.',
         stat1: '0.82 – 0.96', stat1Label: 'overall accuracy across the four models', stat2: '13 – 64%', stat2Label: 'of newly cleared cells actually caught',
@@ -113,7 +131,7 @@ export const en: Dict = {
       overviewCaption: 'The two study areas inside the Legal Amazon. Forest in green, cleared land in brown.',
       areas: [
         { name: 'AOI1', tag: 'Contiguous pasture frontier along the Xingu', facts: ['About 7 km from the nearest Indigenous territory', 'Clearing advances as a continuous wave', 'About 70% of cells already deforested', '2,642 cells · 45 bands'] },
-        { name: 'AOI2', tag: 'Fragmented clearing and active mining around Carajás', facts: ['About 3 km from the nearest Indigenous territory', 'Scattered clearing, no navigable rivers', 'About 60% of cells already deforested', '2,640 cells · 67 bands'] },
+        { name: 'AOI2', tag: 'Fragmented clearing and active mining around Carajás', facts: ['About 3 km from the nearest Indigenous territory', 'Scattered clearing, no navigable rivers and more monitoring', 'About 60% of cells already deforested', '2,640 cells · 67 bands'] },
       ],
       recipe: {
         eyebrow: 'The recipe', title: 'How a map becomes a number',
@@ -158,7 +176,7 @@ export const en: Dict = {
         { kicker: 'The frontier', title: 'Where it over-reaches', text: 'Brown is a false alarm: forest the model expected to fall. The CNN-LSTM raises 305 of them, against 47 for the CNN. But look where they sit. They are not scattered; they line the edge of the cleared area along the river corridor and the top-right cluster.', visual: { kind: 'map', aoi: 1, model: 'lstm', highlight: 'false_positive' } },
         { kicker: 'The frontier', title: 'What it catches', text: 'Green is new clearing flagged a year in advance: 16 of the 25 cells cleared in 2023, where the CNN caught 8. Doubling frontier detection cost accuracy, which fell from 0.95 to 0.82, because of those false alarms.', visual: { kind: 'map', aoi: 1, model: 'lstm', highlight: 'new_caught' } },
         { kicker: 'The frontier', title: 'What it still misses', text: 'Red is new clearing nobody flagged: 9 cells. They sit right next to the brown ones. The model senses the boundary is about to move, but cannot say which adjacent cell goes next.', visual: { kind: 'map', aoi: 1, model: 'lstm', highlight: 'new_missed' } },
-        { kicker: 'Second area', title: 'A different kind of frontier', text: 'Now AOI2. Same model, same training, and the map goes quiet: 55 false alarms and only 4 of 23 new cells caught. This is not a worse model, it is a different landscape. AOI2 has no navigable rivers, lies 3 km from an Indigenous territory, and its clearing is scattered around mines and small lots. Mining expands where the minerals are, not where the last pasture ended, so there is no contiguous wave for the model to follow.', visual: { kind: 'map', aoi: 2, model: 'lstm', highlight: 'new_caught' } },
+        { kicker: 'Second area', title: 'A different kind of frontier', text: 'Now AOI2. Same model, same training, and the map goes quiet: 55 false alarms and only 4 of 23 new cells caught. This is not a worse model, it is a different landscape with different patterns of deforestation. AOI2 has no navigable rivers, lies 3 km from an Indigenous territory with monitoring, and its clearing is scattered around mines and small lots. Mining expands where the minerals are, not where the last pasture ended, so there is no contiguous wave for the model to follow. Pasture also expands more cautiously, so clearing is less visibly predictable. In AOI1, pasture grows naturally into neighbouring cells; here, in AOI2, lies the true challenge for prediction.', visual: { kind: 'map', aoi: 2, model: 'lstm', highlight: 'new_caught' } },
         { kicker: 'Second area', title: 'A signal too faint to separate', text: 'The diagnostics explain the silence. In AOI2 every group of cells converges toward clearing far more slowly than in AOI1: the yearly change in distance is a fraction of the AOI1 rates, and it is irregular rather than steady. The red cells do approach pasture and past clearing faster than the untouched forest around them, but the gap is too small for either architecture to separate reliably. The few brown cells still hug the deforested boundary, and the red ones sit nearby: the model senses an advance it cannot yet resolve.', visual: { kind: 'map', aoi: 2, model: 'lstm', highlight: 'new_missed' } },
         { kicker: 'The missing input', title: 'The signal the models never saw', text: 'Missed frontier cells burned about five times more often than true negatives in the three years before. Fire was never an input. The information needed to improve frontier prediction is already in the public data.', visual: { kind: 'chart', chart: 'fire' } },
       ],

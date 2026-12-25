@@ -24,12 +24,30 @@ export const pt: Dict = {
     graph: {
       hint: 'Passe o mouse sobre uma causa para seguir suas ligações. Selecione um nó para ler o contexto.', close: 'Fechar', eyebrow: 'Causa e consequência',
       nodes: [
-        { id: 'pasture', label: 'Pastagem', explanation: 'A pastagem é a principal causa do desmatamento na Amazônia brasileira. Ela ocupa e degrada a terra e avança sobre a floresta vizinha (Barona et al., 2010).' },
-        { id: 'roads', label: 'Estradas', explanation: 'As estradas tornam viável toda outra atividade. As estradas não oficiais superam em número as oficiais e costumam aparecer antes do desmatamento.' },
-        { id: 'mining', label: 'Mineração', explanation: 'A mineração segue os depósitos minerais e por isso produz desmatamento disperso, e não uma frente contínua.' },
-        { id: 'fire', label: 'Fogo', explanation: 'O fogo finaliza a abertura da pastagem, mas também escapa para a floresta em pé e a degrada antes que ela seja classificada como desmatada.' },
-        { id: 'clearing', label: 'Desmatamento', explanation: 'Nesta tese, uma célula de 3 × 3 km conta como recém-desmatada quando ao menos um pixel dentro dela é classificado como desmatado naquele ano.' },
-        { id: 'territories', label: 'Terras Indígenas', explanation: 'As duas áreas de estudo ficam a cerca de 7 km e 3 km da Terra Indígena mais próxima. O desmatamento que chega até elas traz pressão e conflito.' },
+        { id: 'pasture', label: 'Pastagem', facts: [
+          { h: 'No modelo', text: 'Distância anual até a pastagem, 2000–2021, do MapBiomas, nas duas áreas de estudo.' },
+          { h: 'O que a tese encontrou', text: 'Na AOI1, as células que a CNN acertou viram a pastagem se aproximar ao longo de 22 anos, de cerca de 1,4 km para 0,5 km. Na AOI2, as células perdidas mostram a pastagem acelerando de forma irregular nos últimos cinco anos, um padrão que nenhum dos modelos captou.' },
+        ] },
+        { id: 'roads', label: 'Estradas', facts: [
+          { h: 'No modelo', text: 'A única variável que nunca muda: um único mapa de 2011 da malha viária (GRIP).' },
+          { h: 'O que falta', text: 'A tese aponta isso como sua maior limitação. As estradas não oficiais superam as oficiais e costumam aparecer antes do desmatamento, mas nenhum dado gratuito as acompanha ano a ano. Uma camada anual de estradas é a melhoria mais promissora, e a mais difícil.' },
+        ] },
+        { id: 'mining', label: 'Mineração', facts: [
+          { h: 'No modelo', text: 'Só na AOI2, por isso a entrada dela tem 67 bandas contra 45 na AOI1.' },
+          { h: 'O que a tese encontrou', text: 'A mineração se espalha onde estão os minérios, não ao longo de uma frente. Isso ajuda a explicar por que o desmatamento na AOI2 é disperso e muito mais difícil de antecipar.' },
+        ] },
+        { id: 'fire', label: 'Fogo', facts: [
+          { h: 'No modelo', text: 'Não foi usado. As cicatrizes de fogo do MapBiomas Fogo só foram analisadas depois do treino.' },
+          { h: 'O que a tese encontrou', text: 'Na AOI1, 17,6% das células desmatadas que a CNN perdeu tinham queimado em 2020–2022, contra 3,5% das células que continuaram floresta: cinco vezes mais. Na AOI2, foram 20,0% contra 6,3%. O fogo é um sinal que os modelos não podiam ver, e incluí-lo é o próximo passo mais direto.' },
+        ] },
+        { id: 'clearing', label: 'Desmatamento', facts: [
+          { h: 'No modelo', text: 'A distância ao desmatamento passado é ela mesma uma entrada. Uma célula de 3 × 3 km conta como desmatada quando qualquer pixel dentro dela é. Os rótulos de 2022 treinaram os modelos; os de 2023 os testaram.' },
+          { h: 'O que a tese encontrou', text: 'A CNN apontou células das quais o desmatamento se aproximou de forma constante por 22 anos. A CNN-LSTM apontou células já próximas, onde a aproximação acelerou recentemente. Os dois sinais selecionaram células diferentes.' },
+        ] },
+        { id: 'territories', label: 'Terras Indígenas', facts: [
+          { h: 'No modelo', text: 'Não são uma entrada. São a razão pela qual as previsões importam: a AOI1 fica a cerca de 7 km e a AOI2 a cerca de 3 km da Terra Indígena mais próxima.' },
+          { h: 'Por que importa', text: 'Na fronteira, o conflito armado ligado a atividades ilegais torna o trabalho de campo perigoso (Mataveli et al., 2023). Em escala, um modelo que mostra para onde o desmatamento avança pode ajudar a decidir onde a fiscalização age primeiro.' },
+        ] },
       ],
       edges: [
         { from: 'pasture', to: 'clearing', label: 'causa permanente e gatilho' },

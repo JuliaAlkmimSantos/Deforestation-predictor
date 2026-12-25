@@ -97,7 +97,7 @@ export function CausalGraph({ t }: { t: Dict['ui']['graph'] }) {
               <button className="drawer-close" onClick={() => setSelected(null)} aria-label={t.close}><X size={18} /></button>
               <span className="eyebrow">{t.eyebrow}</span>
               <h3 id="graph-drawer-title">{sel.label}</h3>
-              <p>{sel.explanation}</p>
+              <dl className="drawer-facts">{sel.facts.map((f) => (<div key={f.h}><dt>{f.h}</dt><dd>{f.text}</dd></div>))}</dl>
               <Figure src={IMAGES[sel.id]} alt={sel.label} ratio={sel.id === 'territories' ? '16/9' : '4/5'} />
             </motion.aside>
           </motion.div>
