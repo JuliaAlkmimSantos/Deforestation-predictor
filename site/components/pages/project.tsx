@@ -3,6 +3,7 @@ import { ArrowDownRight, ArrowRight } from 'lucide-react'
 import type { Locale } from '@/content/types'
 import { getDict, localePath } from '@/lib/i18n'
 import { Figure } from '@/components/figure'
+import { ZoneDiagram } from '@/components/zone-diagram'
 import { Footer, SiteNav } from '@/components/site'
 import { ScrollStory } from '@/components/scroll-story'
 import { YearScrubber } from '@/components/year-scrubber'
@@ -112,14 +113,19 @@ export function ProjectPage({ locale }: { locale: Locale }) {
             <div><strong>{p.idea.stands.stat1}</strong><span>{p.idea.stands.stat1Label}</span></div>
             <div><strong>{p.idea.stands.stat2}</strong><span>{p.idea.stands.stat2Label}</span></div>
           </div>
-          <div className="two-up">
-            <div>
-              <Figure src="/figures/fig_map_aoi1_lstm.png" alt={p.idea.stands.caption1} caption={p.idea.stands.caption1} ratio="1024/913" />
-              <p>{p.idea.stands.works}</p>
-            </div>
-            <div>
-              <Figure src="/figures/fig_map_aoi2_lstm.png" alt={p.idea.stands.caption2} caption={p.idea.stands.caption2} ratio="1024/913" />
-              <p>{p.idea.stands.missing}</p>
+          <div className="zone-row">
+            <ZoneDiagram t={p.idea.stands.diagram} />
+            <div className="wm">
+              <div>
+                <span className="eyebrow">{p.idea.stands.works.eyebrow}</span>
+                <h4>{p.idea.stands.works.title}</h4>
+                <p>{p.idea.stands.works.text}</p>
+              </div>
+              <div>
+                <span className="eyebrow">{p.idea.stands.missing.eyebrow}</span>
+                <h4>{p.idea.stands.missing.title}</h4>
+                <p>{p.idea.stands.missing.text}</p>
+              </div>
             </div>
           </div>
         </div>

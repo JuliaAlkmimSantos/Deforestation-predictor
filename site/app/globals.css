@@ -226,6 +226,27 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .scrubber .legend-row { grid-column: 2; grid-row: 4; flex-direction: column; margin-top: 0; }
 }
 
+/* ------------------------------------------------------------------ where the model stands */
+.wm { display: grid; gap: 28px; }
+.wm > div { padding-top: 18px; border-top: 2px solid var(--brown); }
+.wm h4 { margin: 12px 0 10px; font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.05; letter-spacing: -.02em; }
+.wm > div:last-child { border-top-color: var(--terracotta); }
+.wm p { margin: 0; }
+.zone-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.zone-diagram { margin: 0; }
+.zone-diagram svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+.zd-forest { fill: var(--moss); }
+.zd-cleared { fill: var(--sand); }
+.zd-zone { fill: var(--terracotta); opacity: .8; }
+.zd-next { fill: var(--umber); }
+.zd-grid { stroke: rgba(78, 52, 38, .28); stroke-width: 1; }
+.zone-diagram figcaption { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: 13px; color: var(--umber); }
+.zone-diagram figcaption span { display: inline-flex; align-items: center; gap: 7px; }
+.zone-diagram figcaption small { flex-basis: 100%; font-size: 12px; opacity: .8; }
+.zd-sw-cleared { background: var(--sand); }
+.zd-sw-zone { background: var(--terracotta); }
+.zd-sw-next { background: var(--umber); }
+
 /* ------------------------------------------------------------------ cell map */
 .cellmap { display: flex; flex-direction: column; gap: 12px; max-width: 1100px; }
 .cellmap-loading { min-height: 240px; display: grid; place-items: center; color: var(--sand); font-family: var(--font-mono); font-size: 12px; }
@@ -544,7 +565,7 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .timeline ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pipeline { grid-template-columns: 1fr 1fr; }
   .pipeline-arrow { display: none; }
-  .two-col, .panel, .band, .models, .two-up, .postcards { grid-template-columns: 1fr; }
+  .two-col, .panel, .band, .models, .two-up, .postcards, .zone-row { grid-template-columns: 1fr; }
   .goal .figure, .block-split { justify-self: start; }
 }
 @media (max-width: 680px) {

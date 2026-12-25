@@ -67,7 +67,12 @@ export type Dict = {
       strip: [string, string, string]
       stripNote: string
       goal: { eyebrow: string; title: string; text: string; caption: string }
-      stands: { eyebrow: string; title: string; stat1: string; stat1Label: string; stat2: string; stat2Label: string; works: string; missing: string; caption1: string; caption2: string }
+      stands: {
+        eyebrow: string; title: string; stat1: string; stat1Label: string; stat2: string; stat2Label: string
+        works: { eyebrow: string; title: string; text: string }
+        missing: { eyebrow: string; title: string; text: string }
+        diagram: { cleared: string; zone: string; next: string; caption: string }
+      }
       timeline: { title: string; items: [string, string, string, string, string] }
       quote: { text: string; cite: string }
     }
