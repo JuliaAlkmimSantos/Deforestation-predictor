@@ -107,8 +107,8 @@ export type Dict = {
   }
   system: {
     intro: { eyebrow: string; title: string; titleEm: string; lede: string }
-    journey: { eyebrow: string; title: string; text: string; labels: [string, string, string, string]; open: string; step: string }
-    nodes: { title: string; subtitle: string; detail: string }[]
+    journey: { eyebrow: string; title: string; text: string; labels: [string, string, string, string]; open: string; step: string; receives: string; inside: string; handsOver: string; from: string; to: string; backTo: string }
+    nodes: { title: string; subtitle: string; role: string; receives: string; does: string[]; hands: string; note: string }[]
     training: { eyebrow: string; title: string; intro: string }
     flow: { eyebrow: string; title: string; text: string; caption: string }
     reproduce: { eyebrow: string; title: string; repo: string; steps: { tag: string; title: string; text: string; link: string }[]; note: string }

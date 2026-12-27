@@ -343,6 +343,25 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .drawer { position: relative; width: min(480px, 100%); height: 100%; overflow: auto; padding: clamp(28px, 5vw, 56px); background: var(--clay); color: var(--forest); box-shadow: -20px 0 60px rgba(10, 42, 32, .4); }
 .drawer h3 { margin: 16px 48px 14px 0; }
 .drawer p { line-height: 1.7; }
+/* system stage drawer */
+.stage-bar { display: flex; margin: 0 48px 26px 0; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(15, 59, 46, .5); }
+.stage-bar li { flex: 1; display: grid; gap: 8px; }
+.stage-bar span { height: 4px; background: rgba(15, 59, 46, .15); }
+.stage-bar .is-done span { background: var(--brown); }
+.stage-bar .is-on span { background: var(--terracotta); }
+.stage-bar .is-on { color: var(--forest); font-weight: 700; }
+.stage-role { margin: 0 0 22px; font-family: var(--font-display); font-size: 21px; line-height: 1.3 !important; }
+.stage dl { margin: 0; display: grid; gap: 4px; }
+.stage dt { padding-top: 14px; border-top: 1px solid rgba(78, 52, 38, .25); font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--brown); }
+.stage dd { margin: 0 0 6px; line-height: 1.6; }
+.stage dd ol { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 6px; list-style: decimal; }
+.stage dd ol li::marker { color: var(--terracotta); font-family: var(--font-mono); font-size: 13px; }
+.stage em { font-style: normal; font-weight: 500; font-size: 14px; color: var(--brown); }
+.stage-out { font-weight: 700; color: var(--rust); }
+.stage-note { margin-top: 22px; padding-left: 14px; border-left: 3px solid var(--terracotta); font-size: 14px; color: var(--umber); }
+.stage-nav { display: flex; justify-content: space-between; margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(78, 52, 38, .25); }
+.stage-nav button { padding: 6px 0; border: 0; background: none; cursor: pointer; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--rust); }
+.stage-nav button:hover { color: var(--brown); }
 .drawer-facts { display: grid; gap: 20px; margin: 0 0 24px; }
 .drawer-facts > div { padding-top: 12px; border-top: 2px solid var(--brown); }
 .drawer-facts > div:last-child { border-top-color: var(--terracotta); }
