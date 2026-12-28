@@ -1,6 +1,6 @@
 # Amazon Deforestation Prediction Pipeline
 
-A machine learning pipeline for predicting spatially explicit deforestation risk in the Brazilian Amazon, using 22 years of distance-based predictor variables derived from satellite imagery. Developed as a capstone thesis.
+A machine learning pipeline for predicting spatially explicit deforestation risk in the Brazilian Amazon, using 22 years of distance-based predictor variables derived from satellite imagery. Developed as an undergraduate thesis.
 
 **Website:** a visual, bilingual (EN/PT) walkthrough of the project lives in [`site/`](site/). See [Website](#website) below.
 

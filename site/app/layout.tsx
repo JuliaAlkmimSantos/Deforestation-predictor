@@ -9,7 +9,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', weigh
 
 export const metadata: Metadata = {
   title: 'Deforestation Predictor',
-  description: 'A visual walkthrough of a capstone thesis on anticipating deforestation in Pará, Brazil.',
+  description: 'A visual walkthrough of an undergraduate thesis on anticipating deforestation in Pará, Brazil.',
   icons: {
     icon: [
       { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
