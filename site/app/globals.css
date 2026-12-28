@@ -70,6 +70,9 @@ em { font-style: normal; color: var(--terracotta); }
 .nav-ext { display: inline-flex; align-items: center; gap: 4px; }
 .nav-lang { padding: 6px 12px !important; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; }
 .nav-lang:hover { border-color: var(--terracotta) !important; color: var(--terracotta); }
+.pt-notice { position: absolute; top: calc(var(--nav-h) + 10px); right: var(--gutter); z-index: 39; display: flex; align-items: flex-start; gap: 10px; max-width: 320px; padding: 10px 12px; background: rgba(10, 42, 32, .92); border-left: 3px solid var(--terracotta); color: var(--clay); font-size: 12px; line-height: 1.45; backdrop-filter: blur(6px); }
+.pt-notice button { flex: none; margin: -4px -4px 0 0; padding: 0 6px; border: 0; background: none; color: var(--sand); font-size: 16px; line-height: 1; cursor: pointer; }
+.pt-notice button:hover { color: var(--terracotta); }
 @media (min-width: 1100px) { .nav-chapters { display: flex; } }
 
 /* ------------------------------------------------------------------ hero */
@@ -593,6 +596,7 @@ input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .goal .figure, .block-split { justify-self: start; }
 }
 @media (max-width: 680px) {
+  .pt-notice { right: 12px; left: 12px; max-width: none; font-size: 11.5px; }
   :root { --nav-h: 60px; }
   .nav { gap: 12px; }
   .wordmark span:last-child { display: none; }

@@ -68,7 +68,20 @@ export function SiteNav({ locale, dict, path, chapters }: NavProps) {
           {dict.nav.switchTo}
         </Link>
       </nav>
+      {locale === 'pt' && <PtNotice />}
     </header>
+  )
+}
+
+function PtNotice() {
+  const [open, setOpen] = useState(true)
+  useEffect(() => { if (sessionStorage.getItem('pt-notice') === 'off') setOpen(false) }, [])
+  if (!open) return null
+  return (
+    <aside className="pt-notice" role="note">
+      <span>Esta parte foi redigida por IA, porque a tese foi escrita em inglês. Perdão pelo português ruim: ele ainda está sendo corrigido pela humana.</span>
+      <button type="button" aria-label="Fechar" onClick={() => { sessionStorage.setItem('pt-notice', 'off'); setOpen(false) }}>×</button>
+    </aside>
   )
 }
 
